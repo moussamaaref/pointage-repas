@@ -1,0 +1,86 @@
+POINTAGE REPAS — INSTALLATION SUR MAC
+=====================================
+
+Compatible : macOS 11 (Big Sur) ou plus récent, Mac Apple Silicon (M1, M2, M3, M4…) et Mac Intel.
+Conseillé : Google Chrome ou Microsoft Edge (fenêtre dédiée, écran de pointage plein écran, export PDF).
+Aucune connexion internet n'est nécessaire pour utiliser le logiciel.
+
+
+1. INSTALLER
+------------
+1. Faites glisser les trois applications dans le dossier « Applications » :
+     - Pointage repas
+     - Écran de pointage
+     - Arrêter Pointage repas
+   Important : ouvrez-les toujours depuis Applications, pas depuis Téléchargements.
+
+2. Premier lancement. L'application n'est pas distribuée par l'App Store, macOS demande donc une autorisation.
+     - Double-cliquez sur « Pointage repas ». macOS affiche un message « impossible de vérifier le développeur ».
+       Cliquez sur « OK » (ou « Terminé »).
+     - Ouvrez Réglages Système > Confidentialité et sécurité. En bas, cliquez sur « Ouvrir quand même »
+       à côté de « Pointage repas », puis confirmez avec votre mot de passe.
+       (macOS 13 ou plus ancien : vous pouvez aussi faire clic droit sur l'application > Ouvrir > Ouvrir.)
+     - Faites de même la première fois que vous ouvrez « Écran de pointage » et « Arrêter Pointage repas ».
+
+   Variante rapide pour un technicien (Terminal), autorise les trois applications d'un coup :
+     xattr -dr com.apple.quarantine "/Applications/Pointage repas.app" "/Applications/Écran de pointage.app" "/Applications/Arrêter Pointage repas.app"
+
+3. Si macOS demande « Accepter les connexions entrantes » ou « Rechercher des appareils sur le réseau local »
+   pour « node » : cliquez sur « Autoriser ». C'est ce qui permet aux tablettes et pointeuses de joindre le Mac.
+
+4. Le logiciel s'ouvre. Première connexion : identifiant admin, mot de passe admin.
+   Le logiciel vous demande aussitôt d'en choisir un nouveau.
+
+Le serveur démarre ensuite automatiquement à chaque ouverture de session sur le Mac.
+Pour un fonctionnement continu : Réglages Système > Écran verrouillé (ou Économiseur d'énergie) :
+empêchez la mise en veille automatique du Mac lorsque l'écran est éteint.
+
+
+2. UTILISER
+-----------
+  Ouvrir le logiciel ........................ application « Pointage repas »
+  Écran de pointage plein écran ............ application « Écran de pointage »
+  Arrêter le serveur ........................ application « Arrêter Pointage repas »
+                                              (il redémarre à la prochaine ouverture de « Pointage repas »)
+  Depuis une tablette du réseau ............. http://ADRESSE-DU-MAC:8080/borne.html
+                                              (https://ADRESSE-DU-MAC:8443/borne.html pour la caméra QR)
+
+  L'adresse du Mac se trouve dans Réglages Système > Réseau (ex. 192.168.1.20).
+  Conseil : réservez cette adresse dans votre box (adresse IP fixe), sinon les tablettes perdront le serveur.
+
+
+3. FICHIERS ET SAUVEGARDES
+--------------------------
+Toutes les données sont dans :
+    ~/Library/Application Support/Pointage repas/
+(Finder > menu Aller > Aller au dossier…, puis collez le chemin ci-dessus.)
+
+  pointage.db ................................ base de données
+  cle_chiffrement.key ........................ CLÉ DE CHIFFREMENT DES PHOTOS ET IDENTIFIANTS.
+                                               Gardez-en une copie en lieu sûr : sans elle, les photos
+                                               ne peuvent pas être relues.
+  sauvegardes/ ............................... sauvegardes automatiques quotidiennes (30 jours)
+  serveur.log ................................ journal technique
+  certs/certificat-a-installer-sur-les-tablettes.cer
+                                               certificat à installer sur les tablettes (HTTPS)
+
+Pour une copie hors du Mac : Paramètres > Sauvegardes > « Copie vers un dossier »
+(par exemple un dossier iCloud Drive, Google Drive ou un disque réseau).
+
+Reprendre les données d'un PC Windows : arrêtez le serveur (« Arrêter Pointage repas »), puis copiez
+pointage.db et cle_chiffrement.key du dossier « data » du PC dans le dossier ci-dessus
+(remplacez les fichiers existants), puis rouvrez « Pointage repas ».
+
+
+4. METTRE À JOUR
+----------------
+Ouvrez « Arrêter Pointage repas », remplacez les trois applications dans Applications par la nouvelle version,
+puis ouvrez « Pointage repas ». Les données ne sont pas touchées.
+
+
+5. DÉSINSTALLER
+---------------
+1. Ouvrez « Arrêter Pointage repas ».
+2. Mettez les trois applications à la corbeille.
+3. Pour effacer aussi les données (définitif) : supprimez le dossier
+   ~/Library/Application Support/Pointage repas/

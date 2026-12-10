@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Écran de pointage</title>
+  <link rel="icon" href="/img/icone.svg">
+  <style>
+    /* Écran de pointage — lisible à 2 mètres, gros caractères, codes couleur
+       (UI/UX Pro Max : contraste AA, cibles tactiles ≥ 44 px, icône + texte, mouvement réduit respecté) */
+    @font-face { font-family: 'Fira Sans'; font-weight: 400; font-display: swap; src: url(/fonts/fira-sans-latin-400-normal.woff2) format('woff2'); unicode-range: U+0000-00FF, U+0152-0153, U+2000-206F, U+20AC; }
+    @font-face { font-family: 'Fira Sans'; font-weight: 600; font-display: swap; src: url(/fonts/fira-sans-latin-600-normal.woff2) format('woff2'); unicode-range: U+0000-00FF, U+0152-0153, U+2000-206F, U+20AC; }
+    @font-face { font-family: 'Fira Sans'; font-weight: 700; font-display: swap; src: url(/fonts/fira-sans-latin-700-normal.woff2) format('woff2'); unicode-range: U+0000-00FF, U+0152-0153, U+2000-206F, U+20AC; }
+    @font-face { font-family: 'Fira Code'; font-weight: 600; font-display: swap; src: url(/fonts/fira-code-latin-600-normal.woff2) format('woff2'); }
+    @font-face { font-family: 'Noto Sans Arabic'; font-weight: 400; font-display: swap; src: url(/fonts/noto-sans-arabic-arabic-400-normal.woff2) format('woff2'); unicode-range: U+0600-06FF, U+0750-077F, U+FB50-FDFF, U+FE70-FEFC; }
+    @font-face { font-family: 'Noto Sans Arabic'; font-weight: 700; font-display: swap; src: url(/fonts/noto-sans-arabic-arabic-700-normal.woff2) format('woff2'); unicode-range: U+0600-06FF, U+0750-077F, U+FB50-FDFF, U+FE70-FEFC; }
+    :root {
+      --color-fond: #0F172A; --color-surface: rgba(255, 255, 255, .06); --color-surface-hover: rgba(255, 255, 255, .14);
+      --color-texte: #F8FAFC; --color-texte-doux: #CBD5E1; --color-sombre: #0F172A; --color-blanc: #FFFFFF;
+      --color-succes: #15803D; --color-danger: #DC2626; --color-accent: #F59E0B; --color-trait: rgba(255, 255, 255, .18);
+      --color-primary: #3B82F6; --color-en-ligne: #22C55E; --color-photo: rgba(0, 0, 0, .15); --ombre: 0 24px 60px rgba(0, 0, 0, .35);
+      --font-ui: 'Fira Sans', 'Noto Sans Arabic', 'Segoe UI', system-ui, sans-serif; --font-num: 'Fira Code', 'Fira Sans', monospace;
+    }
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body { margin: 0; height: 100%; overflow-x: clip; }
+    body { font-family: var(--font-ui); background: var(--color-fond); color: var(--color-texte); display: flex; flex-direction: column; user-select: none; transition: background-color .2s ease; }
+    .haut { display: flex; align-items: center; gap: 16px; padding: 20px 32px; font-size: 20px; color: var(--color-texte-doux); }
+    .haut .logo { width: 40px; height: 40px; border-radius: 10px; background: var(--color-primary); display: grid; place-items: center; color: var(--color-blanc); }
+    .haut .nom { font-weight: 700; color: var(--color-texte); }
+    .haut .etat { margin-inline-start: auto; display: inline-flex; align-items: center; gap: 8px; font-size: 16px; font-weight: 600; padding: 6px 14px; border-radius: 999px; border: 1px solid var(--color-trait); }
+    .haut .etat .point { width: 10px; height: 10px; border-radius: 50%; background: var(--color-en-ligne); }
+    .haut .etat.off { background: var(--color-accent); color: var(--color-sombre); border-color: var(--color-accent); }
+    .haut .etat.off .point { background: var(--color-sombre); }
+    .scene { flex: 1; display: grid; place-items: center; text-align: center; padding: 24px; }
+    .attente { display: flex; flex-direction: column; align-items: center; }
+    .attente .heure { font-family: var(--font-num); font-size: clamp(96px, 17vw, 220px); font-weight: 600; line-height: 1; font-variant-numeric: tabular-nums; letter-spacing: -.02em; }
+    .attente .service { display: inline-flex; align-items: center; gap: 14px; font-size: clamp(32px, 4.5vw, 60px); font-weight: 600; margin-top: 20px; }
+    .attente .consigne { display: flex; align-items: center; gap: 20px; margin-top: 40px; padding: 18px 32px; border-radius: 16px; background: var(--color-surface); border: 1px solid var(--color-trait); font-size: clamp(24px, 3.2vw, 40px); color: var(--color-texte-doux); text-align: start; }
+    .attente .consigne span { display: block; }
+    .attente .consigne .ico { color: var(--color-primary); flex: none; }
+    body.ok { background: var(--color-succes); } body.ko { background: var(--color-danger); }
+    body.ok .haut, body.ko .haut { color: var(--color-texte); }
+    .resultat { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 56px; align-items: center; text-align: start; max-width: 1400px; animation: entree .25s cubic-bezier(.2, 0, 0, 1); }
+    .resultat img { width: clamp(220px, 27vw, 380px); height: clamp(220px, 27vw, 380px); object-fit: cover; border-radius: 24px; border: 6px solid var(--color-blanc); background: var(--color-photo); box-shadow: var(--ombre); }
+    .resultat .verdict { display: flex; align-items: center; gap: 20px; font-size: clamp(60px, 8.5vw, 124px); font-weight: 700; line-height: 1; }
+    .resultat .verdict .ico { width: clamp(64px, 8vw, 112px); height: clamp(64px, 8vw, 112px); flex: none; }
+    .resultat .verdict-ar { font-size: clamp(40px, 5.5vw, 80px); font-weight: 700; margin-top: 8px; }
+    .resultat .client { font-size: clamp(40px, 5.2vw, 76px); font-weight: 700; margin-top: 20px; overflow-wrap: break-word; min-width: 0; }
+    .resultat .motif { font-size: clamp(28px, 3.6vw, 50px); margin-top: 12px; }
+    .resultat .detail { font-size: clamp(20px, 2.2vw, 30px); margin-top: 16px; opacity: .92; }
+    @keyframes entree { from { opacity: 0; transform: scale(.98); } to { opacity: 1; transform: none; } }
+    .bas { display: flex; gap: 12px; justify-content: space-between; align-items: center; padding: 12px 32px 20px; color: var(--color-texte-doux); font-size: 16px; }
+    .bas .actions { display: flex; gap: 12px; }
+    .bas button { display: inline-flex; align-items: center; gap: 8px; min-height: 48px; font: inherit; font-weight: 600; color: var(--color-texte); background: var(--color-surface); border: 1px solid var(--color-trait); border-radius: 10px; padding: 0 18px; cursor: pointer; transition: background-color .15s ease; touch-action: manipulation; }
+    .bas button:hover { background: var(--color-surface-hover); }
+    :focus-visible { outline: 3px solid var(--color-accent); outline-offset: 3px; }
+    #saisie { position: absolute; opacity: 0; pointer-events: none; width: 1px; height: 1px; }
+    video#camera { position: fixed; inset-block-end: 88px; inset-inline-end: 32px; width: 280px; border-radius: 16px; border: 3px solid var(--color-blanc); box-shadow: var(--ombre); }
+    .config { width: min(520px, 100%); display: flex; flex-direction: column; gap: 16px; font-size: 22px; text-align: start; }
+    .config input { font: inherit; min-height: 56px; padding: 0 16px; border-radius: 10px; border: 1px solid var(--color-trait); background: var(--color-blanc); color: var(--color-sombre); }
+    .config button { font: inherit; font-weight: 700; min-height: 56px; border-radius: 10px; border: 0; background: var(--color-primary); color: var(--color-blanc); cursor: pointer; }
+    .cache { display: none !important; }
+    .sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
+    .config label { display: flex; flex-direction: column; gap: 4px; }
+    .config .aide { font-size: 16px; color: var(--color-texte-doux); }
+    /* Message non bloquant (remplace alert() : la borne reste utilisable) */
+    .message { position: fixed; inset-block-end: 88px; inset-inline: 32px; display: flex; align-items: center; gap: 16px; padding: 16px 20px; border-radius: 12px; background: var(--color-accent); color: var(--color-sombre); font-size: 20px; font-weight: 600; box-shadow: var(--ombre); }
+    .message button { margin-inline-start: auto; min-height: 48px; min-width: 48px; font: inherit; border: 2px solid var(--color-sombre); background: transparent; color: inherit; border-radius: 10px; cursor: pointer; padding: 0 16px; }
+    @media (max-width: 900px) { .resultat { grid-template-columns: minmax(0, 1fr); gap: 24px; text-align: center; justify-items: center; } .resultat .verdict { justify-content: center; } }
+    @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; } }
+  </style>
+</head>
+<body>
+  <div class="haut"><span class="logo" id="logo" aria-hidden="true"></span><span class="nom" id="restaurant">Restaurant</span><span id="pointeuse"></span><span class="etat" id="etat" role="status">…</span></div>
+  <main class="scene" id="scene"><noscript>JavaScript requis.</noscript></main>
+  <div class="bas"><span id="file" role="status"></span><span class="actions"><button type="button" id="b-camera"></button><button type="button" id="b-plein"></button></span></div>
+  <div id="annonce" class="sr-only" aria-live="assertive" aria-atomic="true"></div>
+  <div id="message" class="message cache" role="alert"></div>
+  <input id="saisie" autocomplete="off" aria-label="Badge">
+  <video id="camera" class="cache" playsinline muted></video>
+  <script src="/js/i18n.js"></script>
+  <script src="/js/icones.js"></script>
+  <script src="/js/sha256.js"></script>
+  <script src="/vendor/jsQR.js"></script>
+  <script src="/js/borne.js"></script>
+</body>
+</html>

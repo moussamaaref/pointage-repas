@@ -1,0 +1,12 @@
+# Données du restaurant (base, clé de chiffrement, certificats, sauvegardes) : JAMAIS dans Git
+data/
+# Dépendances et binaires (réinstallés par Installer.bat / npm install)
+node_modules/
+runtime/
+# Construction de l'application macOS
+build-cache/
+dist/
+# Divers
+*.log
+.DS_Store
+Thumbs.db

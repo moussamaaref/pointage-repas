@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="fr" dir="ltr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <title>Pointage repas</title>
+  <link rel="icon" href="/img/icone.svg">
+  <link rel="preload" href="/fonts/fira-sans-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <script>
+    // Thème appliqué avant l'affichage (évite le flash clair/sombre)
+    (function () { var t = localStorage.getItem('theme') || (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light'); document.documentElement.dataset.theme = t; })();
+  </script>
+  <link rel="stylesheet" href="/css/app.css">
+</head>
+<body>
+  <div id="racine"><noscript>Ce logiciel nécessite JavaScript.</noscript></div>
+  <div class="toasts" id="toasts" aria-live="polite"></div>
+  <script src="/js/i18n.js"></script>
+  <script src="/js/icones.js"></script>
+  <script src="/vendor/qrcode.js"></script>
+  <script src="/js/core.js"></script>
+  <script src="/js/pages.js"></script>
+  <script src="/js/admin.js"></script>
+</body>
+</html>

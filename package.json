@@ -1,0 +1,23 @@
+{
+  "name": "pointage-repas",
+  "version": "1.0.0",
+  "description": "Logiciel de pointage repas restaurant (déjeuner / dîner, anti double passage)",
+  "main": "src/serveur.js",
+  "scripts": {
+    "start": "node --no-warnings src/serveur.js",
+    "recette": "node --no-warnings scripts/recette.js",
+    "demo": "node --no-warnings scripts/demo.js"
+  },
+  "license": "UNLICENSED",
+  "type": "commonjs",
+  "dependencies": {
+    "exceljs": "^4.4.0",
+    "express": "^4.22.3",
+    "jsqr": "^1.4.0",
+    "qrcode-generator": "^2.0.4"
+  },
+  "private": true,
+  "engines": {
+    "node": ">=22.13"
+  }
+}
